@@ -1,4 +1,5 @@
-// Returns an object of error messages. An empty object means everything is valid.
+// Each function returns an object of error messages.
+// An empty object means everything is valid.
 
 export function validateRegister({ name, email, phone, password }) {
   const errors = {};
@@ -37,6 +38,30 @@ export function validateLogin({ email, password }) {
 
   if (!password) {
     errors.password = "Password is required";
+  }
+
+  return errors;
+}
+
+export function validateCategory({ name, description, pricePerKg, image }) {
+  const errors = {};
+
+  if (!name.trim()) {
+    errors.name = "Category name is required";
+  }
+
+  if (!description.trim()) {
+    errors.description = "Description is required";
+  }
+
+  if (pricePerKg === "" || Number.isNaN(Number(pricePerKg))) {
+    errors.pricePerKg = "Price per kg is required";
+  } else if (Number(pricePerKg) < 0) {
+    errors.pricePerKg = "Price cannot be negative";
+  }
+
+  if (!image) {
+    errors.image = "Category image is required";
   }
 
   return errors;

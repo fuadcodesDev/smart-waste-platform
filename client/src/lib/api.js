@@ -4,13 +4,20 @@ import { authClient } from "@/lib/auth-client";
 export async function apiFetch(path, options = {}) {
   const { data } = await authClient.token();
 
+  const headers = {
+    Authorization: `Bearer ${data?.token}`,
+    ...options.headers,
+  };
+
+  // Files are sent as FormData, so the browser must set the content type itself
+  const isFormData = options.body instanceof FormData;
+  if (!isFormData) {
+    headers["Content-Type"] = "application/json";
+  }
+
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
     ...options,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${data?.token}`,
-      ...options.headers,
-    },
+    headers,
   });
 
   const body = await response.json();

@@ -4,6 +4,7 @@ const cors = require("cors");
 const connectDB = require("./config/db");
 const categoryRoutes = require("./routes/categoryRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
+const operatorRoutes = require("./routes/operatorRoutes");
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/categories", categoryRoutes);
 app.use("/api/upload", uploadRoutes);
+app.use("/api/operators", operatorRoutes);
 
 connectDB().then(() => {
   app.listen(process.env.PORT, () => {

@@ -99,3 +99,17 @@ export function validateOperator({ name, email, phone, password }, isEditing = f
 
   return errors;
 }
+
+export function validateArea({ name, city }) {
+  const errors = {};
+
+  if (!name.trim()) {
+    errors.name = "Area name is required";
+  }
+
+  if (!city.trim()) {
+    errors.city = "City or district is required";
+  }
+
+  return errors;
+}

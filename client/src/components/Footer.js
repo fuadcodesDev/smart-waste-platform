@@ -112,7 +112,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10 px-4 py-4">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-sm sm:flex-row lg:px-6">
-          <p>© {new Date().getFullYear()} EcoCollect. All rights reserved.</p>
+          <p>© 2026 EcoCollect. All rights reserved.</p>
           <div className="flex gap-4">
             <Link href="/privacy-policy" className="hover:text-success">
               Privacy Policy

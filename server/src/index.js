@@ -8,6 +8,7 @@ const operatorRoutes = require("./routes/operatorRoutes");
 const areaRoutes = require("./routes/areaRoutes");
 const requestRoutes = require("./routes/requestRoutes");
 const adminRequestRoutes = require("./routes/adminRequestRoutes");
+const operatorRequestRoutes = require("./routes/operatorRequestRoutes");
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use("/api/operators", operatorRoutes);
 app.use("/api/areas", areaRoutes);
 app.use("/api/requests", requestRoutes);
 app.use("/api/admin/requests", adminRequestRoutes);
+app.use("/api/operator/requests", operatorRequestRoutes);
 
 connectDB().then(() => {
   app.listen(process.env.PORT, () => {

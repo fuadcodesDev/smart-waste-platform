@@ -161,3 +161,44 @@ export function validatePickupInfo({ areaId, pickupAddress, preferredDate, prefe
 
   return errors;
 }
+
+// weights looks like { categoryId: "5.2" }
+export function validateActualWeights(weights, items) {
+  const errors = {};
+
+  for (const item of items) {
+    const value = weights[item.category];
+    const weight = Number(value);
+
+    if (value === undefined || value === "" || Number.isNaN(weight)) {
+      errors[item.category] = "Enter the actual weight in kg";
+    } else if (weight <= 0) {
+      errors[item.category] = "Weight must be greater than 0";
+    } else if (weight > 5000) {
+      errors[item.category] = "This weight looks too large";
+    }
+  }
+
+  return errors;
+}
+
+export function validateSchedule({ scheduledDate, scheduledTimeSlot }) {
+  const errors = {};
+
+  if (!scheduledDate) {
+    errors.scheduledDate = "Select a pickup date";
+  } else {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (new Date(scheduledDate) < today) {
+      errors.scheduledDate = "Pickup date cannot be in the past";
+    }
+  }
+
+  if (!scheduledTimeSlot) {
+    errors.scheduledTimeSlot = "Select a time slot";
+  }
+
+  return errors;
+}

@@ -113,3 +113,51 @@ export function validateArea({ name, city }) {
 
   return errors;
 }
+// items looks like { categoryId: { estimatedWeight: "5", ... } }
+// Returns { categoryId: "error message" } for every item with a problem
+export function validateWasteItems(items) {
+  const errors = {};
+
+  for (const [categoryId, item] of Object.entries(items)) {
+    const weight = Number(item.estimatedWeight);
+
+    if (item.estimatedWeight === "" || Number.isNaN(weight)) {
+      errors[categoryId] = "Enter the estimated weight in kg";
+    } else if (weight <= 0) {
+      errors[categoryId] = "Weight must be greater than 0";
+    } else if (weight > 1000) {
+      errors[categoryId] = "Weight cannot be more than 1000 kg";
+    }
+  }
+
+  return errors;
+}
+
+export function validatePickupInfo({ areaId, pickupAddress, preferredDate, preferredTimeSlot }) {
+  const errors = {};
+
+  if (!areaId) {
+    errors.areaId = "Select your area";
+  }
+
+  if (!pickupAddress.trim()) {
+    errors.pickupAddress = "Pickup address is required";
+  }
+
+  if (!preferredDate) {
+    errors.preferredDate = "Select a pickup date";
+  } else {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (new Date(preferredDate) < today) {
+      errors.preferredDate = "Pickup date cannot be in the past";
+    }
+  }
+
+  if (!preferredTimeSlot) {
+    errors.preferredTimeSlot = "Select a time slot";
+  }
+
+  return errors;
+}

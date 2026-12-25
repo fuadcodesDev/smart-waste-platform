@@ -7,6 +7,7 @@ const uploadRoutes = require("./routes/uploadRoutes");
 const operatorRoutes = require("./routes/operatorRoutes");
 const areaRoutes = require("./routes/areaRoutes");
 const requestRoutes = require("./routes/requestRoutes");
+const adminRequestRoutes = require("./routes/adminRequestRoutes");
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/operators", operatorRoutes);
 app.use("/api/areas", areaRoutes);
 app.use("/api/requests", requestRoutes);
+app.use("/api/admin/requests", adminRequestRoutes);
 
 connectDB().then(() => {
   app.listen(process.env.PORT, () => {

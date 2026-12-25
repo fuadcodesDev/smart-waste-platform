@@ -1,10 +1,12 @@
 const mongoose = require("mongoose");
 const User = require("../models/User");
+const Request = require("../models/Request");
 
 // Later we will check the collection requests here.
 // For now no request is assigned to an operator, so we always return false.
 async function hasCollectionRecords(operatorId) {
-  return false;
+  const used = await Request.exists({ operatorId: String(operatorId) });
+  return Boolean(used);
 }
 
 async function getOperators(req, res) {

@@ -6,6 +6,7 @@ const categoryRoutes = require("./routes/categoryRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 const operatorRoutes = require("./routes/operatorRoutes");
 const areaRoutes = require("./routes/areaRoutes");
+const requestRoutes = require("./routes/requestRoutes");
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use("/api/categories", categoryRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/operators", operatorRoutes);
 app.use("/api/areas", areaRoutes);
+app.use("/api/requests", requestRoutes);
 
 connectDB().then(() => {
   app.listen(process.env.PORT, () => {

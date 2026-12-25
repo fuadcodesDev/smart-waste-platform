@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const Category = require("../models/Category");
+const Request = require("../models/Request");
 
 // Checks the data sent by the admin and returns a list of error messages
 function validateCategory(data) {
@@ -20,7 +21,8 @@ function validateCategory(data) {
 // Later we will check the collection requests here.
 // For now no request uses a category, so we always return false.
 async function isCategoryUsed(categoryId) {
-  return false;
+  const used = await Request.exists({ "items.category": categoryId });
+  return Boolean(used);
 }
 
 // Public: only active categories

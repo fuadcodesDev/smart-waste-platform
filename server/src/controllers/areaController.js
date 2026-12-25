@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 const Area = require("../models/Area");
-
+const Request = require("../models/Request");
 function validateArea(data) {
   if (!data.name || !data.name.trim()) return "Area name is required";
   if (!data.city || !data.city.trim()) return "City or district is required";
@@ -10,7 +10,8 @@ function validateArea(data) {
 // Later we will check the collection requests here.
 // For now no request uses an area, so we always return false.
 async function isAreaUsed(areaId) {
-  return false;
+  const used = await Request.exists({ area: areaId });
+  return Boolean(used);
 }
 
 // Public: only active areas (the customer request form uses this)

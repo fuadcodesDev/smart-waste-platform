@@ -12,6 +12,7 @@ import {
 } from "@/lib/format";
 import StatusBadge from "@/components/StatusBadge";
 import RequestTimeline from "@/components/RequestTimeline";
+import PayNowButton from "@/components/PayNowButton";
 
 export default function RequestDetailsPage() {
   const { id } = useParams();
@@ -224,6 +225,21 @@ export default function RequestDetailsPage() {
                 <span>Payment</span>
                 <StatusBadge status={request.paymentStatus} />
               </p>
+                            {request.status === "AWAITING_PAYMENT" &&
+                request.paymentStatus !== "PAID" && (
+                  <div className="space-y-2 pt-3">
+                    {request.paymentStatus === "FAILED" && (
+                      <p className="text-error">
+                        Your last payment did not go through. You can try again.
+                      </p>
+                    )}
+                    <PayNowButton
+                      requestId={request._id}
+                      label={request.paymentStatus === "FAILED" ? "Try again" : "Pay Now"}
+                      className="btn btn-success w-full"
+                    />
+                  </div>
+                )}
             </div>
           </div>
 

@@ -11,6 +11,14 @@ const itemSchema = new mongoose.Schema(
     description: { type: String, default: "" },
     image: { type: String, default: "" },
     imagePublicId: { type: String, default: "" },
+        // Filled in by the operator after payment
+    processingStatus: { type: String, enum: ["PENDING", "PROCESSED"], default: "PENDING" },
+    recyclableWeight: { type: Number, default: null },
+    nonRecyclableWeight: { type: Number, default: null },
+    recyclingCenter: { type: mongoose.Schema.Types.ObjectId, ref: "RecyclingCenter", default: null },
+    recyclingCenterName: { type: String, default: "" },
+    processingNotes: { type: String, default: "" },
+    processedAt: { type: Date, default: null },
   },
   { _id: false }
 );

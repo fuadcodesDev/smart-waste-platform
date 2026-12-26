@@ -9,11 +9,15 @@ const areaRoutes = require("./routes/areaRoutes");
 const requestRoutes = require("./routes/requestRoutes");
 const adminRequestRoutes = require("./routes/adminRequestRoutes");
 const operatorRequestRoutes = require("./routes/operatorRequestRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
 
 const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
+
+// The payment gateway sends its messages as form data
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (req, res) => {
   res.json({ message: "Smart Waste API is running" });
@@ -26,6 +30,7 @@ app.use("/api/areas", areaRoutes);
 app.use("/api/requests", requestRoutes);
 app.use("/api/admin/requests", adminRequestRoutes);
 app.use("/api/operator/requests", operatorRequestRoutes);
+app.use("/api/payments", paymentRoutes);
 
 connectDB().then(() => {
   app.listen(process.env.PORT, () => {

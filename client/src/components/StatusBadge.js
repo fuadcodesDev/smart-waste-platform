@@ -15,6 +15,7 @@ const colors = {
   UNPAID: "badge-warning",
   PENDING: "badge-info",
   FAILED: "badge-error",
+    PROCESSED: "badge-success",
 };
 
 export default function StatusBadge({ status }) {

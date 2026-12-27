@@ -351,6 +351,21 @@ export default function OperatorRequestPage() {
               </div>
             </div>
           )}
+
+          {/* Once the request is paid, the next step is recycling */}
+          {["PAID", "COMPLETED"].includes(request.status) && (
+            <div className="card bg-base-100 shadow-sm">
+              <div className="card-body items-start">
+                <h2 className="card-title">Recycling</h2>
+                <Link
+                  href={`/operator/recycling/${request._id}`}
+                  className="btn btn-success btn-sm"
+                >
+                  {request.status === "PAID" ? "Record recycling" : "View recycling summary"}
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Side column */}

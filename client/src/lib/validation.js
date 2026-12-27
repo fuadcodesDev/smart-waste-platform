@@ -202,3 +202,31 @@ export function validateSchedule({ scheduledDate, scheduledTimeSlot }) {
 
   return errors;
 }
+export function validateRecycling({ recyclableWeight, nonRecyclableWeight }, actualWeight) {
+  const errors = {};
+  const recyclable = Number(recyclableWeight);
+  const nonRecyclable = Number(nonRecyclableWeight);
+
+  if (recyclableWeight === "" || Number.isNaN(recyclable)) {
+    errors.recyclableWeight = "Enter the recyclable weight";
+  } else if (recyclable < 0) {
+    errors.recyclableWeight = "Weight cannot be negative";
+  }
+
+  if (nonRecyclableWeight === "" || Number.isNaN(nonRecyclable)) {
+    errors.nonRecyclableWeight = "Enter the non-recyclable weight";
+  } else if (nonRecyclable < 0) {
+    errors.nonRecyclableWeight = "Weight cannot be negative";
+  }
+
+  // Recyclable + non-recyclable must equal the collected weight
+  if (!errors.recyclableWeight && !errors.nonRecyclableWeight) {
+    const total = Math.round((recyclable + nonRecyclable) * 100) / 100;
+
+    if (total !== Math.round(actualWeight * 100) / 100) {
+      errors.total = `The two weights must add up to ${actualWeight} kg`;
+    }
+  }
+
+  return errors;
+}

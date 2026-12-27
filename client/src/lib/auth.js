@@ -23,7 +23,7 @@ export const auth = betterAuth({
 
   user: {
     additionalFields: {
-      // input: false means users cannot set their own role when registering
+      // input: false means users cannot set their own role when registering or updating
       role: {
         type: "string",
         defaultValue: "customer",
@@ -42,6 +42,21 @@ export const auth = betterAuth({
   },
 
   databaseHooks: {
+    user: {
+      update: {
+        // Runs every time a profile is updated
+        before: async (data) => {
+          if (data.name !== undefined && !String(data.name).trim()) {
+            throw new APIError("BAD_REQUEST", { message: "Full name is required" });
+          }
+
+          if (data.phone && !/^[0-9+\-\s]{8,15}$/.test(data.phone)) {
+            throw new APIError("BAD_REQUEST", { message: "Enter a valid phone number" });
+          }
+        },
+      },
+    },
+
     session: {
       create: {
         // Runs every time someone logs in

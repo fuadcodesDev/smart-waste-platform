@@ -4,7 +4,8 @@ const Category = require("../models/Category");
 const Area = require("../models/Area");
 const Counter = require("../models/Counter");
 const { TIME_SLOTS, CANCELLABLE_STATUSES } = require("../constants");
-
+const User = require("../models/User");
+const { createNotification } = require("../utils/notify");
 // The token holds the logged-in user. The id is stored as "id" (and as "sub").
 function getUserId(req) {
   return req.user.id || req.user.sub;
@@ -137,7 +138,17 @@ async function createRequest(req, res) {
       paymentStatus: "UNPAID",
       timeline: [{ status: "REQUESTED", note: "Request submitted" }],
     });
+    // Tell every admin that a new request arrived
+    const admins = await User.find({ role: "admin" }).select("_id");
 
+    for (const admin of admins) {
+      await createNotification({
+        userId: admin._id,
+        title: "New collection request",
+        message: `${req.user.name} submitted request ${request.requestNumber}.`,
+        link: `/admin/requests/${request._id}`,
+      });
+    }
     res.status(201).json({ message: "Request submitted", request });
   } catch (error) {
     res.status(500).json({ message: "Could not submit the request" });

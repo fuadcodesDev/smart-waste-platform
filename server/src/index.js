@@ -12,6 +12,7 @@ const operatorRequestRoutes = require("./routes/operatorRequestRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const recyclingRoutes = require("./routes/recyclingRoutes");
 const statsRoutes = require("./routes/statsRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
 
 const app = express();
 
@@ -35,6 +36,7 @@ app.use("/api/operator/requests", operatorRequestRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/operator/recycling", recyclingRoutes);
 app.use("/api/stats", statsRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 connectDB().then(() => {
   app.listen(process.env.PORT, () => {

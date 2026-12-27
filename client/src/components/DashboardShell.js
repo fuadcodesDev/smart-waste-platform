@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { FaBars, FaRecycle } from "react-icons/fa6";
 import { authClient } from "@/lib/auth-client";
 import { dashboardLinks } from "@/lib/dashboardLinks";
+import NotificationBell from "@/components/NotificationBell";
 
 export default function DashboardShell({ role, children }) {
   const pathname = usePathname();
@@ -41,8 +42,18 @@ export default function DashboardShell({ role, children }) {
             <span className="font-semibold capitalize">{role} panel</span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <NotificationBell role={role} />
+
+            {session?.user.image && (
+              <img
+                src={session.user.image}
+                alt={session.user.name}
+                className="h-8 w-8 rounded-full object-cover"
+              />
+            )}
             <span className="hidden text-sm sm:block">{session?.user.name}</span>
+
             <button onClick={handleLogout} className="btn btn-outline btn-sm">
               Logout
             </button>

@@ -230,3 +230,17 @@ export function validateRecycling({ recyclableWeight, nonRecyclableWeight }, act
 
   return errors;
 }
+export function validateProfile({ name, phone }) {
+  const errors = {};
+
+  if (!name.trim()) {
+    errors.name = "Full name is required";
+  }
+
+  // The phone number is optional, but it must be valid when it is filled in
+  if (phone.trim() && !/^[0-9+\-\s]{8,15}$/.test(phone)) {
+    errors.phone = "Enter a valid phone number";
+  }
+
+  return errors;
+}

@@ -72,10 +72,20 @@ export default function Navbar() {
             </Link>
 
             <div className="dropdown dropdown-end">
-              <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar avatar-placeholder">
-                <div className="bg-success text-success-content w-10 rounded-full">
-                  <span>{user.name?.[0]?.toUpperCase()}</span>
-                </div>
+                            <div
+                tabIndex={0}
+                role="button"
+                className={`btn btn-ghost btn-circle avatar ${user.image ? "" : "avatar-placeholder"}`}
+              >
+                {user.image ? (
+                  <div className="w-10 rounded-full">
+                    <img src={user.image} alt={user.name} />
+                  </div>
+                ) : (
+                  <div className="bg-success text-success-content w-10 rounded-full">
+                    <span>{user.name?.[0]?.toUpperCase()}</span>
+                  </div>
+                )}
               </div>
 
               <ul

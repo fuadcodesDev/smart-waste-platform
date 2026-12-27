@@ -1,4 +1,5 @@
 import { FaTruckFast, FaChartLine, FaShieldHalved, FaLeaf } from "react-icons/fa6";
+import FadeIn from "@/components/motion/FadeIn";
 
 const benefits = [
   {
@@ -27,19 +28,23 @@ export default function WhyChooseUs() {
   return (
     <section className="bg-base-200 px-4 py-16">
       <div className="mx-auto max-w-7xl lg:px-6">
-        <h2 className="mb-10 text-center text-3xl font-bold">Why Choose Us?</h2>
+        <FadeIn>
+          <h2 className="mb-10 text-center text-3xl font-bold">Why Choose Us?</h2>
+        </FadeIn>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((benefit) => (
-            <div key={benefit.title} className="card h-full bg-base-100 shadow-md">
-              <div className="card-body items-center text-center">
-                <div className="rounded-full bg-success/10 p-4 text-3xl text-success">
-                  <benefit.icon />
+          {benefits.map((benefit, index) => (
+            <FadeIn key={benefit.title} delay={index * 0.1} className="h-full">
+              <div className="card h-full bg-base-100 shadow-md">
+                <div className="card-body items-center text-center">
+                  <div className="rounded-full bg-success/10 p-4 text-3xl text-success">
+                    <benefit.icon />
+                  </div>
+                  <h3 className="card-title">{benefit.title}</h3>
+                  <p className="text-sm opacity-80">{benefit.text}</p>
                 </div>
-                <h3 className="card-title">{benefit.title}</h3>
-                <p className="text-sm opacity-80">{benefit.text}</p>
               </div>
-            </div>
+            </FadeIn>
           ))}
         </div>
       </div>

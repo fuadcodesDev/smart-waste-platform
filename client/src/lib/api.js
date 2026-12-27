@@ -20,6 +20,12 @@ export async function apiFetch(path, options = {}) {
     headers,
   });
 
+  // The login is missing or has expired
+  if (response.status === 401) {
+    window.location.href = "/unauthorized";
+    throw new Error("Please log in again");
+  }
+
   const body = await response.json();
 
   if (!response.ok) {

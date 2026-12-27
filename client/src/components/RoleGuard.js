@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import LoadingScreen from "@/components/LoadingScreen";
 
 export default function RoleGuard({ allowedRoles, children }) {
   const router = useRouter();
@@ -14,14 +15,16 @@ export default function RoleGuard({ allowedRoles, children }) {
     if (isPending) return;
 
     if (!session) {
+      // Not logged in: go to the login page
       router.replace("/login");
     } else if (!isAllowed) {
-      router.replace("/unauthorized");
+      // Logged in, but the wrong role
+      router.replace("/access-denied");
     }
   }, [session, isPending, isAllowed, router]);
 
   if (isPending || !isAllowed) {
-    return <p className="p-6">Loading...</p>;
+    return <LoadingScreen className="min-h-screen" />;
   }
 
   return children;

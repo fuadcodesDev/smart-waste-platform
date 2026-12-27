@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import FadeIn from "@/components/motion/FadeIn";
 
 export default function CategoryGrid({ categories }) {
   const [selected, setSelected] = useState(null);
@@ -17,43 +18,46 @@ export default function CategoryGrid({ categories }) {
   return (
     <>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {categories.map((category) => (
-          <div key={category._id} className="card h-full bg-base-100 shadow-md">
-            <figure>
-              <img
-                src={category.image}
-                alt={category.name}
-                className="h-48 w-full object-cover"
-              />
-            </figure>
+        {categories.map((category, index) => (
+          // The delay is capped so a long list does not take long to appear
+          <FadeIn key={category._id} delay={Math.min(index, 5) * 0.08} className="h-full">
+            <div className="card h-full bg-base-100 shadow-md">
+              <figure>
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  className="h-48 w-full object-cover"
+                />
+              </figure>
 
-            <div className="card-body">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="card-title">{category.name}</h3>
-                <span className="badge badge-success">৳{category.pricePerKg}/kg</span>
-              </div>
+              <div className="card-body">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="card-title">{category.name}</h3>
+                  <span className="badge badge-success">৳{category.pricePerKg}/kg</span>
+                </div>
 
-              <p className="line-clamp-2 text-sm opacity-80">{category.description}</p>
+                <p className="line-clamp-2 text-sm opacity-80">{category.description}</p>
 
-              {category.acceptedExamples.length > 0 && (
-                <p className="line-clamp-1 text-sm">
-                  <b>Accepts:</b> {category.acceptedExamples.join(", ")}
-                </p>
-              )}
+                {category.acceptedExamples?.length > 0 && (
+                  <p className="line-clamp-1 text-sm">
+                    <b>Accepts:</b> {category.acceptedExamples.join(", ")}
+                  </p>
+                )}
 
-              <div className="card-actions mt-auto justify-between pt-3">
-                <button
-                  onClick={() => setSelected(category)}
-                  className="btn btn-outline btn-sm"
-                >
-                  Learn More
-                </button>
-                <Link href="/dashboard/request-pickup" className="btn btn-success btn-sm">
-                  Request Pickup
-                </Link>
+                <div className="card-actions mt-auto justify-between pt-3">
+                  <button
+                    onClick={() => setSelected(category)}
+                    className="btn btn-outline btn-sm"
+                  >
+                    Learn More
+                  </button>
+                  <Link href="/dashboard/request-pickup" className="btn btn-success btn-sm">
+                    Request Pickup
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          </FadeIn>
         ))}
       </div>
 
@@ -74,7 +78,7 @@ export default function CategoryGrid({ categories }) {
               <b>Collection price:</b> ৳{selected.pricePerKg} per kg
             </p>
 
-                        {selected.acceptedExamples?.length > 0 && (
+            {selected.acceptedExamples?.length > 0 && (
               <div className="mt-3">
                 <p className="mb-1 text-sm font-semibold">Accepted waste</p>
                 <div className="flex flex-wrap gap-2">

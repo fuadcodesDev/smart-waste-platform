@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FadeIn from "@/components/motion/FadeIn";
 
 export default function Hero() {
   return (
@@ -14,22 +15,24 @@ export default function Hero() {
 
       <div className="absolute inset-0 flex items-center">
         <div className="mx-auto w-full max-w-7xl px-4 lg:px-10">
-          <h1 className="max-w-2xl text-4xl font-bold text-white lg:text-5xl">
-            Turn your waste into something useful
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-white/90">
-            Request a pickup from your door, track it online, and know exactly how
-            much of your waste gets recycled.
-          </p>
+          <FadeIn>
+            <h1 className="max-w-2xl text-4xl font-bold text-white lg:text-5xl">
+              Turn your waste into something useful
+            </h1>
+            <p className="mt-4 max-w-xl text-lg text-white/90">
+              Request a pickup from your door, track it online, and know exactly how
+              much of your waste gets recycled.
+            </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/dashboard/request-pickup" className="btn btn-success btn-lg">
-              Request Waste Pickup
-            </Link>
-            <Link href="/services" className="btn btn-outline btn-lg text-white">
-              Explore Services
-            </Link>
-          </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/dashboard/request-pickup" className="btn btn-success btn-lg">
+                Request Waste Pickup
+              </Link>
+              <Link href="/services" className="btn btn-outline btn-lg text-white">
+                Explore Services
+              </Link>
+            </div>
+          </FadeIn>
         </div>
       </div>
     </section>

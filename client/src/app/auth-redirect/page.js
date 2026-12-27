@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { getDashboardPath } from "@/lib/roles";
-
+import LoadingScreen from "@/components/LoadingScreen";
 export default function AuthRedirectPage() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
@@ -20,5 +20,5 @@ export default function AuthRedirectPage() {
     router.replace(getDashboardPath(session.user.role));
   }, [session, isPending, router]);
 
-  return <p className="p-6">Redirecting...</p>;
+    return <LoadingScreen text="Redirecting..." className="min-h-screen" />;
 }

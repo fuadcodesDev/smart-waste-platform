@@ -13,6 +13,7 @@ const paymentRoutes = require("./routes/paymentRoutes");
 const recyclingRoutes = require("./routes/recyclingRoutes");
 const statsRoutes = require("./routes/statsRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
+const chatRoutes = require("./routes/chatRoutes");
 
 const app = express();
 
@@ -37,7 +38,8 @@ app.use("/api/payments", paymentRoutes);
 app.use("/api/operator/recycling", recyclingRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/notifications", notificationRoutes);
-
+app.use("/api/chat", chatRoutes);
+ 
 connectDB().then(() => {
   app.listen(process.env.PORT, () => {
     console.log(`Server running on port ${process.env.PORT}`);

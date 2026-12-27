@@ -9,6 +9,7 @@ import {
   FaUser,
   FaPlus,
   FaBell,
+  FaRobot,
 } from "react-icons/fa6";
 
 export const dashboardLinks = {
@@ -35,5 +36,6 @@ export const dashboardLinks = {
     { label: "Payments", href: "/dashboard/payments", icon: FaCreditCard },
     { label: "Notifications", href: "/dashboard/notifications", icon: FaBell },
     { label: "Profile", href: "/dashboard/profile", icon: FaUser },
+        { label: "AI Assistant", href: "/dashboard/assistant", icon: FaRobot },
   ],
 };

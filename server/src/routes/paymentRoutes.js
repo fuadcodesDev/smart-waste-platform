@@ -5,6 +5,7 @@ const {
   gatewaySuccess,
   gatewayFail,
   gatewayCancel,
+  gatewayIpn,
   verifyPayment,
   getMyPayments,
   getMyPaymentById,
@@ -17,6 +18,10 @@ const router = express.Router();
 router.post("/gateway/success", gatewaySuccess);
 router.post("/gateway/fail", gatewayFail);
 router.post("/gateway/cancel", gatewayCancel);
+
+// Public: the gateway calls this by itself, even if the customer closed the browser.
+// It is checked with the gateway too, so it cannot be faked.
+router.post("/gateway/ipn", gatewayIpn);
 
 // Everything below is for customers only
 router.use(verifyToken, requireRole("customer"));

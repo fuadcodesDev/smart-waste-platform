@@ -62,6 +62,7 @@ async function createCheckout(req, res) {
       success_url: `${serverUrl}/api/payments/gateway/success`,
       fail_url: `${serverUrl}/api/payments/gateway/fail`,
       cancel_url: `${serverUrl}/api/payments/gateway/cancel`,
+            ipn_url: `${serverUrl}/api/payments/gateway/ipn`,
       cus_name: request.customer.name,
       cus_email: request.customer.email,
       cus_add1: request.pickupAddress,
@@ -204,6 +205,23 @@ async function getMyPaymentById(req, res) {
   }
 }
 
+// SSLCommerz calls this by itself after a payment, even if the customer closed the browser.
+// It is checked with the gateway like every other payment message, so it cannot be faked.
+async function gatewayIpn(req, res) {
+  const { tran_id: tranId, val_id: valId } = req.body || {};
+
+  try {
+    if (tranId && valId) {
+      await processPaymentCallback({ tranId, valId });
+    }
+
+    res.json({ received: true });
+  } catch (error) {
+    console.log("Could not process IPN:", error.message);
+    res.status(500).json({ received: false });
+  }
+}
+
 module.exports = {
   createCheckout,
   gatewaySuccess,
@@ -212,4 +230,5 @@ module.exports = {
   verifyPayment,
   getMyPayments,
   getMyPaymentById,
+  gatewayIpn,
 };

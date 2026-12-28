@@ -246,11 +246,65 @@ async function rejectRequest(req, res) {
     res.status(500).json({ message: "Could not reject the request" });
   }
 }
+// Cancel a request before collection starts
+async function cancelRequest(req, res) {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: "Invalid request id" });
+    }
 
+    const reason = (req.body.reason || "").trim();
+    if (reason.length > 300) {
+      return res.status(400).json({ message: "The reason can be at most 300 characters" });
+    }
+
+    const request = await Request.findById(req.params.id);
+    if (!request) {
+      return res.status(404).json({ message: "Request not found" });
+    }
+
+    if (!["REQUESTED", "APPROVED", "SCHEDULED"].includes(request.status)) {
+      return res.status(400).json({
+        message: "A request can only be cancelled before collection starts",
+      });
+    }
+
+    const oldOperatorId = request.operatorId;
+
+    request.status = "CANCELLED";
+    request.timeline.push({
+      status: "CANCELLED",
+      note: reason ? `Cancelled by the admin: ${reason}` : "Cancelled by the admin",
+    });
+    await request.save();
+
+    await createNotification({
+      userId: request.customer.id,
+      title: "Request cancelled",
+      message: reason
+        ? `Your request ${request.requestNumber} was cancelled by the admin. Reason: ${reason}`
+        : `Your request ${request.requestNumber} was cancelled by the admin.`,
+      link: `/dashboard/requests/${request._id}`,
+    });
+
+    if (oldOperatorId) {
+      await createNotification({
+        userId: oldOperatorId,
+        title: "Request cancelled",
+        message: `Request ${request.requestNumber} was cancelled by the admin.`,
+      });
+    }
+
+    res.json({ message: "Request cancelled", request });
+  } catch (error) {
+    res.status(500).json({ message: "Could not cancel the request" });
+  }
+}
 module.exports = {
   getAllRequests,
   getRequestById,
   approveRequest,
   reassignOperator,
   rejectRequest,
+  cancelRequest,
 };

@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { FaPlus, FaPen, FaTrash, FaEye } from "react-icons/fa6";
 import { apiFetch } from "@/lib/api";
 import OperatorForm from "@/components/admin/OperatorForm";
+import OperatorDetailsModal from "@/components/admin/OperatorDetailsModal";
 
 export default function AdminOperatorsPage() {
   const [operators, setOperators] = useState([]);
@@ -237,38 +238,9 @@ export default function AdminOperatorsPage() {
         />
       )}
 
-      {/* Details */}
+           {/* Details */}
       {viewing && (
-        <div className="modal modal-open">
-          <div className="modal-box">
-            <h3 className="text-lg font-bold">{viewing.name}</h3>
-
-            <div className="space-y-2 py-4 text-sm">
-              <p>
-                <b>Email:</b> {viewing.email}
-              </p>
-              <p>
-                <b>Phone:</b> {viewing.phone || "-"}
-              </p>
-              <p>
-                <b>Status:</b> {viewing.isActive !== false ? "Active" : "Inactive"}
-              </p>
-              <p>
-                <b>Joined:</b> {new Date(viewing.createdAt).toLocaleDateString()}
-              </p>
-              <p className="opacity-70">
-                Assigned requests and collection statistics will appear here once
-                the request system is built.
-              </p>
-            </div>
-
-            <div className="modal-action">
-              <button onClick={() => setViewing(null)} className="btn">
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
+        <OperatorDetailsModal operator={viewing} onClose={() => setViewing(null)} />
       )}
 
       {/* Delete confirmation */}

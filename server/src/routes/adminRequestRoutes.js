@@ -6,6 +6,7 @@ const {
   approveRequest,
   reassignOperator,
   rejectRequest,
+  cancelRequest,
 } = require("../controllers/adminRequestController");
 
 const router = express.Router();
@@ -18,5 +19,6 @@ router.get("/:id", getRequestById);
 router.patch("/:id/approve", approveRequest);
 router.patch("/:id/reassign", reassignOperator);
 router.patch("/:id/reject", rejectRequest);
+router.patch("/:id/cancel", cancelRequest);
 
 module.exports = router;

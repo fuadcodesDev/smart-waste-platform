@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { validateLogin } from "@/lib/validation";
-
+import toast from "react-hot-toast";
 export default function LoginPage() {
   const router = useRouter();
 
@@ -19,6 +19,7 @@ export default function LoginPage() {
   }
 
   async function handleSubmit(event) {
+
     event.preventDefault();
     setServerError("");
 
@@ -39,7 +40,7 @@ export default function LoginPage() {
       setServerError(error.message || "Login failed");
       return;
     }
-
+    toast.success("Logged in successfully");
     router.push("/auth-redirect");
   }
 

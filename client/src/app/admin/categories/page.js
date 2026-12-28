@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { FaPlus, FaPen, FaTrash } from "react-icons/fa6";
+import { FaPlus, FaPen, FaTrash, FaEye } from "react-icons/fa6";
 import { apiFetch } from "@/lib/api";
 import CategoryForm from "@/components/admin/CategoryForm";
+import CategoryDetailsModal from "@/components/admin/CategoryDetailsModal";
 
 export default function AdminCategoriesPage() {
   const [categories, setCategories] = useState([]);
@@ -17,6 +18,7 @@ export default function AdminCategoriesPage() {
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [viewing, setViewing] = useState(null);
   const [deleting, setDeleting] = useState(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
@@ -170,6 +172,13 @@ export default function AdminCategoriesPage() {
                   <td>
                     <div className="flex justify-end gap-2">
                       <button
+                        onClick={() => setViewing(category)}
+                        className="btn btn-sm btn-outline"
+                        aria-label="View"
+                      >
+                        <FaEye />
+                      </button>
+                      <button
                         onClick={() => openEdit(category)}
                         className="btn btn-sm btn-outline"
                         aria-label="Edit"
@@ -211,6 +220,11 @@ export default function AdminCategoriesPage() {
           Next
         </button>
       </div>
+
+      {/* Category details */}
+      {viewing && (
+        <CategoryDetailsModal category={viewing} onClose={() => setViewing(null)} />
+      )}
 
       {/* Create / edit form */}
       {formOpen && (

@@ -7,8 +7,10 @@ import { apiFetch } from "@/lib/api";
 import { formatDate, formatMoney } from "@/lib/format";
 import StatusBadge from "@/components/StatusBadge";
 import RequestTimeline from "@/components/RequestTimeline";
+import RecyclingSummary from "@/components/RecyclingSummary";
 import AssignOperatorModal from "@/components/admin/AssignOperatorModal";
 import RejectRequestModal from "@/components/admin/RejectRequestModal";
+import CancelRequestModal from "@/components/admin/CancelRequestModal";
 
 export default function AdminRequestDetailsPage() {
   const { id } = useParams();
@@ -19,6 +21,7 @@ export default function AdminRequestDetailsPage() {
 
   const [assignOpen, setAssignOpen] = useState(false);
   const [rejectOpen, setRejectOpen] = useState(false);
+  const [cancelOpen, setCancelOpen] = useState(false);
 
   useEffect(() => {
     async function loadRequest() {
@@ -40,6 +43,7 @@ export default function AdminRequestDetailsPage() {
     setRequest(updatedRequest);
     setAssignOpen(false);
     setRejectOpen(false);
+    setCancelOpen(false);
   }
 
   if (loading) {
@@ -59,7 +63,7 @@ export default function AdminRequestDetailsPage() {
 
   const canApprove = request.status === "REQUESTED";
   const canChangeOperator = ["APPROVED", "SCHEDULED"].includes(request.status);
-  const canReject = ["REQUESTED", "APPROVED", "SCHEDULED"].includes(request.status);
+  const canStop = ["REQUESTED", "APPROVED", "SCHEDULED"].includes(request.status);
 
   return (
     <div className="space-y-6">
@@ -86,13 +90,18 @@ export default function AdminRequestDetailsPage() {
               Change operator
             </button>
           )}
-          {canReject && (
-            <button
-              onClick={() => setRejectOpen(true)}
-              className="btn btn-sm btn-outline btn-error"
-            >
-              Reject
-            </button>
+          {canStop && (
+            <>
+              <button
+                onClick={() => setRejectOpen(true)}
+                className="btn btn-sm btn-outline btn-error"
+              >
+                Reject
+              </button>
+              <button onClick={() => setCancelOpen(true)} className="btn btn-sm btn-outline">
+                Cancel request
+              </button>
+            </>
           )}
         </div>
       </div>
@@ -202,6 +211,14 @@ export default function AdminRequestDetailsPage() {
               )}
             </div>
           </div>
+
+          {/* Recycling */}
+          <div className="card bg-base-100 shadow-sm">
+            <div className="card-body text-sm">
+              <h2 className="card-title">Recycling summary</h2>
+              <RecyclingSummary items={request.items} />
+            </div>
+          </div>
         </div>
 
         <div className="space-y-6">
@@ -242,6 +259,14 @@ export default function AdminRequestDetailsPage() {
         <RejectRequestModal
           request={request}
           onClose={() => setRejectOpen(false)}
+          onDone={handleUpdated}
+        />
+      )}
+
+      {cancelOpen && (
+        <CancelRequestModal
+          request={request}
+          onClose={() => setCancelOpen(false)}
           onDone={handleUpdated}
         />
       )}

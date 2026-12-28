@@ -8,7 +8,7 @@ import {
   FaEnvelope,
   FaPhone,
 } from "react-icons/fa6";
-
+import { getActiveCategories } from "@/lib/publicApi";
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
@@ -24,7 +24,8 @@ const socialLinks = [
   { label: "LinkedIn", href: "https://linkedin.com", icon: FaLinkedinIn },
 ];
 
-export default function Footer() {
+export default async function Footer() {
+  const categories = (await getActiveCategories()).slice(0, 5);
   return (
     <footer className="bg-neutral text-neutral-content">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
@@ -55,32 +56,24 @@ export default function Footer() {
         </div>
 
         {/* Categories (will become dynamic once categories exist in the database) */}
+               {/* Categories come from the database */}
         <div>
           <h3 className="mb-3 font-semibold text-white">Waste Categories</h3>
           <ul className="space-y-2 text-sm">
+            {categories.map((category) => (
+              <li key={category._id}>
+                <Link href="/waste-categories" className="hover:text-success">
+                  {category.name}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link href="/waste-categories" className="hover:text-success">
-                Plastic
-              </Link>
-            </li>
-            <li>
-              <Link href="/waste-categories" className="hover:text-success">
-                Paper
-              </Link>
-            </li>
-            <li>
-              <Link href="/waste-categories" className="hover:text-success">
-                Glass
-              </Link>
-            </li>
-            <li>
-              <Link href="/waste-categories" className="hover:text-success">
-                Metal
+                View all categories
               </Link>
             </li>
           </ul>
         </div>
-
         {/* Contact */}
         <div>
           <h3 className="mb-3 font-semibold text-white">Contact Us</h3>

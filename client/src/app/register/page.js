@@ -46,8 +46,15 @@ export default function RegisterPage() {
       setServerError(error.message || "Registration failed");
       return;
     }
+    toast.success("Account created successfully");
+    router.push("/auth-redirect");
+  }
 
-        router.push("/auth-redirect");
+  async function handleGoogleSignup() {
+    await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/auth-redirect",
+    });
   }
 
   return (
@@ -110,6 +117,16 @@ export default function RegisterPage() {
 
         <button type="submit" className="btn btn-success w-full" disabled={loading}>
           {loading ? "Creating account..." : "Register"}
+        </button>
+
+        <div className="divider">OR</div>
+
+        <button
+          type="button"
+          onClick={handleGoogleSignup}
+          className="btn btn-outline w-full"
+        >
+          Continue with Google
         </button>
 
         <p className="text-center text-sm">

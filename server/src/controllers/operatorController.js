@@ -57,12 +57,49 @@ async function getOperatorById(req, res) {
       return res.status(404).json({ message: "Operator not found" });
     }
 
-    res.json({ operator });
+    const filter = { operatorId: String(operator._id) };
+
+    const [statusRows, weightRows, recentRequests] = await Promise.all([
+      // Pipeline: how many requests this operator has in each status
+      Request.aggregate([
+        { $match: filter },
+        { $group: { _id: "$status", count: { $sum: 1 } } },
+      ]),
+
+      // Pipeline: total weight this operator has collected
+      Request.aggregate([
+        { $match: { ...filter, collectedAt: { $ne: null } } },
+        { $unwind: "$items" },
+        { $group: { _id: null, weight: { $sum: "$items.actualWeight" } } },
+      ]),
+
+      Request.find(filter)
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .select("requestNumber status paymentStatus customer.name createdAt"),
+    ]);
+
+    const counts = {};
+    statusRows.forEach((row) => {
+      counts[row._id] = row.count;
+    });
+
+    const count = (...statuses) =>
+      statuses.reduce((total, status) => total + (counts[status] || 0), 0);
+
+    const stats = {
+      totalAssigned: Object.values(counts).reduce((total, number) => total + number, 0),
+      active: count("APPROVED", "SCHEDULED"),
+      collected: count("COLLECTED", "AWAITING_PAYMENT", "PAID"),
+      completed: count("COMPLETED"),
+      totalWeight: weightRows[0] ? Math.round(weightRows[0].weight * 100) / 100 : 0,
+    };
+
+    res.json({ operator, stats, recentRequests });
   } catch (error) {
     res.status(500).json({ message: "Could not load operator" });
   }
 }
-
 async function updateOperator(req, res) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
